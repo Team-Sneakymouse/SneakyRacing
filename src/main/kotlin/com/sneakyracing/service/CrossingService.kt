@@ -49,7 +49,9 @@ class CrossingService(
         }
 
         for (player in plugin.server.onlinePlayers) {
-            if (!canTriggerRing(player.gameMode) || !visibility.wearingGoggles(player)) {
+            if (!canTriggerRing(player.gameMode) || player.getMetadata("vanished").any { it.asBoolean() } ||
+                !visibility.wearingGoggles(player)
+            ) {
                 lastBody.remove(player.uniqueId)
                 continue
             }
