@@ -54,6 +54,8 @@ class CrossingService(
             return
         }
 
+        // who went through what, and how far into this tick's step: the order of two racers in it matters
+        val crossed = ArrayList<Pair<Double, () -> Unit>>()
         for (player in plugin.server.onlinePlayers) {
             if (!canTriggerRing(player.gameMode) || player.getMetadata("vanished").any { it.asBoolean() } ||
                 !visibility.wearingGoggles(player)
@@ -114,7 +116,12 @@ class CrossingService(
                 if (!hit) continue
 
                 visibility.hideAfterCross(player, ring, type.respawnSeconds)
-                cards.crossed(player, ring, typeId)
+                val part = RingPlaneMath.crossedAt(
+                    (previous.x - ringLoc.x) * nx + (previous.y - ringLoc.y) * ny + (previous.z - ringLoc.z) * nz,
+                    (current.x - ringLoc.x) * nx + (current.y - ringLoc.y) * ny + (current.z - ringLoc.z) * nz,
+                )
+                val at = System.currentTimeMillis() - ((1 - part) * TICK_PERIOD * 50).toLong()
+                crossed += part to { cards.crossed(player, ring, typeId, at) }
                 CommandRunner.run(
                     type.commands,
                     player,
@@ -123,6 +130,7 @@ class CrossingService(
                 )
             }
         }
+        crossed.sortedBy { it.first }.forEach { it.second() }
     }
 
     /** Body-center sample without allocating a Location each tick. */

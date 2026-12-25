@@ -62,4 +62,10 @@ class HeatsTest {
         lap(a, 0, 5000)
         assertNull(go(a, 0, 30_000))
     }
+
+    @Test
+    fun whoIsNearerTheRingGoesThroughFirst() {
+        assertEquals(0.25, RingPlaneMath.crossedAt(-1.0, 3.0), 1e-9)
+        assertEquals(1.0, RingPlaneMath.crossedAt(0.0, 0.0), 1e-9)
+    }
 }
