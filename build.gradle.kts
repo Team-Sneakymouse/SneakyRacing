@@ -39,7 +39,7 @@ repositories {
 val paperApi = "26.2.build.+"
 val mockBukkitVersion = "4.117.0"
 /** Keep compileOnly and runServer pluginJars on the same published SneakyUtils / SneakyItems. */
-val sneakyUtilsVersion = "2026.10.18-657d452bd6f4"
+val sneakyUtilsVersion = "2026.12.23-9ebb3b6dd793"
 val sneakyItemsVersion = "2026.11.14-ab23dacd2d06"
 
 /** Runtime plugin jars for ./gradlew runServer (resolved from maven.sneakyrp.com into the Gradle cache). */
@@ -50,6 +50,8 @@ dependencies {
     compileOnly("io.papermc.paper:paper-api:$paperApi")
     compileOnly("io.github.team-sneakymouse:sneakyutils:$sneakyUtilsVersion")
     compileOnly("io.github.team-sneakymouse:sneakyitems:$sneakyItemsVersion")
+    // the Duel Disks' card bonuses (optional; only service/CardBonus.kt touches it)
+    compileOnly("io.github.team-sneakymouse:sneakycardgames:2026.12.25-a8bb184ff0f3") { isTransitive = false }
     // Plugin jar only — do not stage transitive libs (e.g. kotlin-stdlib) as Paper plugins.
     sneakyUtilsPlugin("io.github.team-sneakymouse:sneakyutils:$sneakyUtilsVersion") { isTransitive = false }
     sneakyItemsPlugin("io.github.team-sneakymouse:sneakyitems:$sneakyItemsVersion") { isTransitive = false }
