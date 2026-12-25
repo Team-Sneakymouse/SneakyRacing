@@ -7,6 +7,12 @@ import kotlin.math.sqrt
 
 /** Pure geometry for racing-ring plane crossing. */
 object RingPlaneMath {
+    /** How far along a step (0 to 1) it goes through a plane, from the signed distances before and after. */
+    fun crossedAt(before: Double, after: Double): Double {
+        val all = kotlin.math.abs(before) + kotlin.math.abs(after)
+        return if (all < 1e-9) 1.0 else kotlin.math.abs(before) / all
+    }
+
 
     private const val EPSILON = 1e-8
 

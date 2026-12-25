@@ -24,6 +24,17 @@ Ring types control permanence with `permanent: true` (the default when omitted).
 
 Permanence is saved when a ring is placed; changing configuration or using `settype` does not retroactively change existing rings. Existing rings retain their saved permanence. Replace a ring to apply a new permanence setting.
 
+## Duel Disk card bonuses
+
+SneakyCardGames (optional) says who has which card combo on. Rings have no race to sign up for, so `service/Heats` works one
+out: goggles wearers who go through the same ring within 15 seconds race each other, and whoever is back at that ring after at
+least 3 others, or goes through a ring of type `finish`, is in. Nothing is timed or saved beyond that.
+
+- **Photo Finish**: a win by less than a second, for the winner with the combo, hangs a picture with both faces over that
+  ring until midnight, the server stops or staff switch the combo off.
+- **The Blue Shell**: once a race, 15 seconds in or later, the last one's shell flies to the first in 3 seconds and turns them
+  round once.
+
 ## Config
 
 See `src/main/resources/config.yml` for `corrections` (diameter / yaw) and `rings` type definitions.
