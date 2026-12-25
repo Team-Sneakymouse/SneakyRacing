@@ -19,6 +19,9 @@ class CrossingService(
     private val lastBody = ConcurrentHashMap<UUID, BodySample>()
     private var task: BukkitTask? = null
 
+    /** The Duel Disks' card bonuses for races. */
+    private val cards = RaceCards(plugin)
+
     fun start() {
         stop()
         task =
@@ -34,13 +37,16 @@ class CrossingService(
         task?.cancel()
         task = null
         lastBody.clear()
+        cards.stop()
     }
 
     fun clearPlayer(playerId: UUID) {
         lastBody.remove(playerId)
+        cards.forget(playerId)
     }
 
     private fun tick() {
+        cards.tick(TICK_PERIOD.toInt(), plugin.server.currentTick)
         val config = configProvider()
         val rings = tracker.allSnapshot()
         if (rings.isEmpty()) {
@@ -108,6 +114,7 @@ class CrossingService(
                 if (!hit) continue
 
                 visibility.hideAfterCross(player, ring, type.respawnSeconds)
+                cards.crossed(player, ring, typeId)
                 CommandRunner.run(
                     type.commands,
                     player,

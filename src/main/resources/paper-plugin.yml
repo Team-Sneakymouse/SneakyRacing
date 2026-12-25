@@ -15,6 +15,11 @@ dependencies:
       load: BEFORE
       required: true
       join-classpath: true
+    # Optional: the Duel Disks' card bonuses (service/CardBonus.kt)
+    SneakyCardGames:
+      load: BEFORE
+      required: false
+      join-classpath: true
 permissions:
   sneakyracing.command.reload:
     description: Reload the plugin configuration.
